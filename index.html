@@ -32,20 +32,42 @@
   <style>
     :root {
       color-scheme: light only !important;
+      --ss-navy: #081629;
+      --ss-navy-deep: #050f1d;
+      --ss-silver: #C0C7CE;
+      --ss-platinum: #F1F3F5;
     }
     html, body {
       background-color: #ffffff !important;
-      color: #0f172a !important;
+      color: #081629 !important;
       margin: 0;
       padding: 0;
     }
-    header, nav, main, section, footer, article, aside, dialog {
+    header, nav, main, section, article, aside, dialog {
       background-color: #ffffff !important;
-      color: #0f172a !important;
+      color: #081629 !important;
+    }
+    .ss-header {
+      background-color: #ffffff !important;
+      color: #081629 !important;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .ss-footer {
+      background-color: #081629 !important;
+      color: #D5DCE4 !important;
+      border-top: 2px solid #C0C7CE;
+    }
+    .ss-navy-panel {
+      background-color: #081629 !important;
+      color: #ffffff !important;
+      border: 1px solid #C0C7CE;
+    }
+    .ss-hero-gradient {
+      background-color: #ffffff !important;
     }
     input, select, textarea {
       background-color: #ffffff !important;
-      color: #0f172a !important;
+      color: #081629 !important;
       color-scheme: light only !important;
     }
     h1, h2, h3, h4, .font-heading {
@@ -54,13 +76,13 @@
     .clean-card {
       background-color: #ffffff !important;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      box-shadow: 0 2px 6px rgba(8, 22, 41, 0.04);
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
     .clean-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.08);
-      border-color: #cbd5e1;
+      box-shadow: 0 12px 24px -6px rgba(8, 22, 41, 0.1);
+      border-color: #C0C7CE;
     }
     .page-view {
       background-color: #ffffff !important;
@@ -82,7 +104,41 @@
       background-color: #ffffff !important;
       box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.14);
     }
-  </style>
+  
+    /* Responsive refinements and accessible social icon buttons */
+    .ss-social-links {
+      display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;
+    }
+    .ss-social-icon {
+      width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center;
+      border-radius:50%; color:#fff; border:1px solid rgba(255,255,255,.24);
+      box-shadow:0 4px 12px rgba(0,0,0,.16); transition:transform .18s ease, filter .18s ease;
+    }
+    .ss-social-icon:hover { transform:translateY(-2px); filter:brightness(1.1); }
+    .ss-social-icon:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+    .ss-social-icon svg { width:21px; height:21px; fill:currentColor; }
+    .ss-social-icon.whatsapp { background:#25D366; }
+    .ss-social-icon.instagram { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+    .ss-social-icon.facebook { background:#1877F2; }
+    .ss-social-icon.email { background:#C0C7CE; color:#081629; }
+    #driverDirectoryGrid > article { min-width:0; }
+    @media (max-width: 640px) {
+      .page-view { padding-top:2rem !important; padding-bottom:2.5rem !important; }
+      .page-view > div { max-width:100%; }
+      .page-view h1 { font-size:clamp(1.7rem,7vw,2.25rem); line-height:1.15; overflow-wrap:anywhere; }
+      .page-view h2 { line-height:1.2; }
+      .page-view .grid { min-width:0; }
+      .page-view button, .page-view a { max-width:100%; }
+      #driverDirectoryGrid { grid-template-columns:minmax(0,1fr) !important; }
+      #driverDirectoryGrid > article { grid-column:auto !important; }
+      .ss-footer > div { align-items:flex-start !important; }
+      .ss-footer .ss-social-links { justify-content:flex-start; }
+    }
+    @media (min-width: 641px) and (max-width: 900px) {
+      #driverDirectoryGrid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    }
+
+</style>
 
   <!-- Early-Loaded Circular Silver-and-Navy Logo, Team & Scenic Image Fallback Handlers -->
   <script>
@@ -118,13 +174,13 @@
             </linearGradient>
             <linearGradient id="${uid}_navy" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#0f172a" />
-              <stop offset="55%" stop-color="#091326" />
+              <stop offset="55%" stop-color="#081629" />
               <stop offset="100%" stop-color="#020617" />
             </linearGradient>
             <linearGradient id="${uid}_banner" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#091326" />
+              <stop offset="0%" stop-color="#081629" />
               <stop offset="50%" stop-color="#1e293b" />
-              <stop offset="100%" stop-color="#091326" />
+              <stop offset="100%" stop-color="#081629" />
             </linearGradient>
           </defs>
           <circle cx="180" cy="160" r="144" fill="url(#${uid}_silver)" stroke="#64748b" stroke-width="2" />
@@ -157,7 +213,7 @@
     function handleTeamGroupError(imgEl) {
       if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
       const step = parseInt(imgEl.dataset.teamStep || '0', 10);
-      const alts = ['1000585312.jpg', '1000585307.jpg'];
+      const alts = ['ss_team.jpg', '1000585312.jpg', '1000585307.jpg'];
       if (step < alts.length) {
         imgEl.dataset.teamStep = String(step + 1);
         imgEl.src = alts[step];
@@ -193,11 +249,11 @@
     }
 
     const CAPE_TOWN_IMAGE_FALLBACKS = {
-      'table-mountain': ['ct-table-mountain.jpg', 'Gemini_Generated_Image_4fz2mi4fz2mi4fz2 (2).jfif'],
+      'table-mountain': ['ct-table-mountain.jpg'],
       'chapmans-peak': ['ct-chapmans-peak.jpg'],
-      'kirstenbosch': ['ct-kirstenbosch.jfif'],
-      'cape-peninsula': ['ct-chapmans-peak.jfif', 'ct-table-mountain.jfif'],
-      'winelands': ['ct-kirstenbosch.jpg', 'ct-table-mountain.jfif'],
+      'kirstenbosch': ['ct-kirstenbosch.jpg', 'ct-kirstenbosch.jfif'],
+      'cape-peninsula': ['ct-peninsula-tour.jpg', 'ct-chapmans-peak.jfif', 'ct-table-mountain.jfif'],
+      'winelands': ['ct-kirstenbosch.jfif', 'ct-table-mountain.jfif'],
       'city-cultural': ['ct-table-mountain.jfif'],
       'atlantis-dunes': ['ct-chapmans-peak.jfif'],
       'hermanus': ['ct-chapmans-peak.jfif'],
@@ -395,12 +451,12 @@
     }
   </script>
 </head>
-<body class="font-sans antialiased overflow-x-hidden min-h-screen flex flex-col" style="background-color: #ffffff !important; color: #0f172a !important;">
+<body class="font-sans antialiased overflow-x-hidden min-h-screen flex flex-col" style="background-color: #ffffff !important; color: #081629 !important;">
 
   <!-- =====================================================================
        STICKY PURE-WHITE TOP NAVIGATION BAR
   ====================================================================== -->
-  <header class="sticky top-0 z-50 border-b border-slate-200" style="background-color: #ffffff !important; color: #0f172a !important;">
+  <header class="sticky top-0 z-50 ss-header shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 sm:h-24 gap-4">
 
@@ -409,40 +465,39 @@
           <img
             src="s&s_logo.jpg"
             alt="S&S Super Serve Transport Solutions Logo"
-            class="h-14 sm:h-16 w-auto object-contain block"
-            style="background-color: #ffffff;"
+            class="h-14 sm:h-16 w-auto object-contain block rounded-xl"
             onerror="handleLogoFallback(this, 'h-14 sm:h-16 w-auto')"
           />
           <div class="hidden sm:block leading-tight">
-            <div class="font-heading font-extrabold text-sm tracking-tight" style="color: #0f172a;">S&amp;S SUPER SERVE</div>
+            <div class="font-heading font-extrabold text-sm tracking-tight" style="color: #081629;">S&amp;S SUPER SERVE</div>
             <div class="text-[11px] font-medium" style="color: #475569;">Cape Town • Transport &amp; Tours</div>
           </div>
         </a>
 
         <!-- Center: Clean Multi-Page Navigation Links -->
-        <nav class="hidden lg:flex items-center gap-1" style="background-color: #ffffff !important;" aria-label="Primary Page Navigation">
-          <a href="#home" data-route="home" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors">
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Page Navigation">
+          <a href="#home" data-route="home" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors" style="color: #081629;">
             Home
           </a>
-          <a href="#services" data-route="services" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors">
+          <a href="#services" data-route="services" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors" style="color: #081629;">
             Services
           </a>
-          <a href="#tours" data-route="tours" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors">
+          <a href="#tours" data-route="tours" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors" style="color: #081629;">
             Tours
           </a>
-          <a href="#book" data-route="book" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors">
+          <a href="#book" data-route="book" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors" style="color: #081629;">
             Book a Ride
           </a>
-          <a href="#team" data-route="team" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors">
+          <a href="#team" data-route="team" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors" style="color: #081629;">
             Our Team
           </a>
-          <a href="#careers" data-route="careers" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors inline-flex items-center gap-1.5">
+          <a href="#careers" data-route="careers" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors inline-flex items-center gap-1.5" style="color: #081629;">
             <span>Careers</span>
-            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
+            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full" style="background-color: #081629; color: #F1F3F5;">
               Hiring
             </span>
           </a>
-          <a href="#contact" data-route="contact" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors">
+          <a href="#contact" data-route="contact" class="nav-tab route-link px-3 py-2 rounded-xl text-sm font-semibold transition-colors" style="color: #081629;">
             Contact
           </a>
         </nav>
@@ -454,7 +509,7 @@
             target="_blank"
             rel="noopener noreferrer"
             style="background-color: #16a34a; color: #ffffff;"
-            class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm hover:opacity-95 transition-opacity"
+            class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm hover:opacity-95 transition-opacity shadow-sm"
           >
             <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.262h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.664-1.037-5.168-2.921-7.051A9.903 9.903 0 0 0 12.031 2zm5.816 14.273c-.246.691-1.434 1.324-1.988 1.406-.512.078-1.16.109-1.871-.117-.434-.137-.988-.32-1.699-.629-2.988-1.289-4.938-4.301-5.086-4.5-.148-.199-1.215-1.617-1.215-3.086 0-1.469.77-2.191 1.043-2.488.273-.297.598-.371.797-.371.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.844 2.063.918 2.211.074.148.125.324.023.523-.098.199-.148.324-.297.496-.148.176-.312.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.148 1.023 2.113 1.34 2.41 1.488.297.148.473.125.648-.074.176-.199.746-.871.945-1.168.199-.297.398-.246.672-.148.273.098 1.742.82 2.039.969.297.148.496.223.57.348.074.125.074.723-.172 1.414z"/>
@@ -467,8 +522,8 @@
             type="button"
             aria-label="Open Navigation Menu"
             aria-expanded="false"
-            style="background-color: #ffffff; border: 1px solid #e2e8f0; color: #0f172a;"
-            class="lg:hidden p-2.5 rounded-xl hover:border-blue-700 transition-colors"
+            style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #081629;"
+            class="lg:hidden p-2.5 rounded-xl hover:border-slate-500 transition-colors"
           >
             <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -481,44 +536,44 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer (Pure White) -->
+    <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 px-4 pt-3 pb-5 space-y-1.5" style="background-color: #ffffff !important;">
-      <a href="#home" data-route="home" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold">Home</a>
-      <a href="#services" data-route="services" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold">Services</a>
-      <a href="#tours" data-route="tours" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold">Tours</a>
-      <a href="#book" data-route="book" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold">Book a Ride</a>
-      <a href="#team" data-route="team" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold">Our Team</a>
-      <a href="#careers" data-route="careers" class="mobile-nav-tab route-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold">
+      <a href="#home" data-route="home" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold" style="color: #081629;">Home</a>
+      <a href="#services" data-route="services" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold" style="color: #081629;">Services</a>
+      <a href="#tours" data-route="tours" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold" style="color: #081629;">Tours</a>
+      <a href="#book" data-route="book" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold" style="color: #081629;">Book a Ride</a>
+      <a href="#team" data-route="team" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold" style="color: #081629;">Our Team</a>
+      <a href="#careers" data-route="careers" class="mobile-nav-tab route-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold" style="color: #081629;">
         <span>Careers</span>
-        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">Hiring</span>
+        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full" style="background-color: #081629; color: #F1F3F5;">Hiring</span>
       </a>
-      <a href="#contact" data-route="contact" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold">Contact</a>
+      <a href="#contact" data-route="contact" class="mobile-nav-tab route-link block px-4 py-3 rounded-xl text-sm font-semibold" style="color: #081629;">Contact</a>
     </div>
   </header>
 
   <!-- =====================================================================
-       MAIN MULTI-PAGE VIEWPORT (100% PURE WHITE)
+       MAIN MULTI-PAGE VIEWPORT
   ====================================================================== -->
-  <main class="flex-grow" style="background-color: #ffffff !important; color: #0f172a !important;">
+  <main class="flex-grow" style="background-color: #ffffff !important; color: #081629 !important;">
 
     <!-- ===================================================================
          PAGE 1: HOME (#home)
     ==================================================================== -->
-    <section id="page-home" data-page="home" class="page-view py-12 sm:py-20" style="background-color: #ffffff !important;">
+    <section id="page-home" data-page="home" class="page-view py-12 sm:py-20 ss-hero-gradient">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
 
         <!-- 2-Column Hero -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div class="lg:col-span-7 space-y-6">
-            <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
+            <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold" style="background-color: #081629; color: #7dd3fc;">
               Cape Town • E-Hailing, Airport Shuttles &amp; Private Tours
             </span>
 
-            <h1 class="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15]" style="color: #0f172a;">
+            <h1 class="font-heading text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15]" style="color: #081629;">
               Reliable Rides, Airport Shuttles &amp; Private Tours in Cape Town
             </h1>
 
-            <p class="text-base sm:text-lg leading-relaxed max-w-2xl" style="color: #475569;">
+            <p class="text-base sm:text-lg leading-relaxed max-w-2xl" style="color: #334155;">
               S&amp;S Super Serve Transport Solutions connects commuters, corporate travellers, and holidaymakers across Greater Cape Town with punctual e-hailing, flight-monitored Cape Town International Airport (CPT) transfers, and bespoke coastal &amp; Winelands tours.
             </p>
 
@@ -526,15 +581,15 @@
               <a
                 href="#book"
                 data-route="book"
-                style="background-color: #1d4ed8; color: #ffffff;"
-                class="route-link inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-opacity"
+                style="background-color: #081629; color: #ffffff;"
+                class="route-link inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-semibold text-sm hover:opacity-95 transition-opacity shadow-sm"
               >
                 Book a Ride
               </a>
               <a
                 href="#tours"
                 data-route="tours"
-                style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;"
+                style="background-color: #ffffff; border: 1px solid #94a3b8; color: #081629;"
                 class="route-link inline-flex items-center justify-center px-6 py-3.5 rounded-xl font-semibold text-sm hover:border-blue-700 transition-colors"
               >
                 Explore Cape Town Tours
@@ -542,41 +597,40 @@
             </div>
           </div>
 
-          <!-- Right Column: Service & Fleet Guarantee Brand Showcase Card -->
+          <!-- Right Column: Navy-Banner Brand Guarantee Card -->
           <div class="lg:col-span-5">
-            <div class="clean-card rounded-2xl p-6 sm:p-8 space-y-6">
-              <div class="flex flex-col items-center text-center border-b border-slate-100 pb-5">
+            <div class="rounded-2xl p-6 sm:p-8 space-y-6 shadow-lg ss-navy-panel">
+              <div class="flex flex-col items-center text-center border-b border-white/15 pb-5">
                 <img
                   src="s&s_logo.jpg"
                   alt="S&S Super Serve Transport Solutions Logo"
-                  class="h-28 w-auto object-contain block mb-3"
-                  style="background-color: #ffffff;"
-                  onerror="handleLogoFallback(this, 'h-28 w-auto mx-auto mb-3')"
+                  class="h-24 w-auto object-contain block mb-3 rounded-xl bg-white p-1.5"
+                  onerror="handleLogoFallback(this, 'h-24 w-auto mx-auto mb-3')"
                 />
-                <div class="font-heading font-extrabold text-base" style="color: #0f172a;">Service &amp; Fleet Guarantee</div>
-                <div class="text-xs mt-0.5" style="color: #475569;">Verified Cape Town Transport &amp; Tourism Partner</div>
+                <div class="font-heading font-extrabold text-base" style="color: #ffffff;">Service &amp; Fleet Guarantee</div>
+                <div class="text-xs mt-0.5" style="color: #bae6fd;">Verified Cape Town Transport &amp; Tourism Partner</div>
               </div>
 
               <div class="space-y-3.5 text-sm">
-                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100">
-                  <span style="color: #475569;">Operating Region</span>
-                  <span class="font-semibold" style="color: #0f172a;">Greater Cape Town</span>
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/15">
+                  <span style="color: #cbd5e1;">Operating Region</span>
+                  <span class="font-semibold" style="color: #ffffff;">Greater Cape Town</span>
                 </div>
-                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100">
-                  <span style="color: #475569;">Verified Drivers</span>
-                  <a href="#team" data-route="team" class="route-link font-semibold hover:underline" style="color: #1d4ed8;">
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/15">
+                  <span style="color: #cbd5e1;">Verified Drivers</span>
+                  <a href="#team" data-route="team" class="route-link font-semibold hover:underline" style="color: #7dd3fc;">
                     Meet Our 19 Drivers →
                   </a>
                 </div>
-                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100">
-                  <span style="color: #475569;">Email Enquiries</span>
-                  <a href="mailto:superserve02@gmail.com" class="font-semibold hover:underline" style="color: #1d4ed8;">
+                <div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/15">
+                  <span style="color: #cbd5e1;">Email Enquiries</span>
+                  <a href="mailto:superserve02@gmail.com" class="font-semibold hover:underline" style="color: #7dd3fc;">
                     superserve02@gmail.com
                   </a>
                 </div>
                 <div class="flex items-center justify-between gap-2 py-1.5">
-                  <span style="color: #475569;">24/7 WhatsApp &amp; Phone</span>
-                  <a href="https://wa.me/27793152251" target="_blank" rel="noopener noreferrer" class="font-bold hover:underline" style="color: #16a34a;">
+                  <span style="color: #cbd5e1;">24/7 WhatsApp &amp; Phone</span>
+                  <a href="https://wa.me/27793152251" target="_blank" rel="noopener noreferrer" class="font-bold hover:underline" style="color: #4ade80;">
                     079 315 2251
                   </a>
                 </div>
@@ -585,11 +639,21 @@
           </div>
         </div>
 
+        <!-- Clean Fleet Banner Showcase (Matches your ss-banner.jpeg) -->
+        <div class="clean-card rounded-2xl overflow-hidden">
+          <img
+            src="ss-banner.jpeg"
+            alt="S&S Super Serve Transport Solutions — Cape Town Rides, Airport Shuttles & Private Tours"
+            class="w-full h-auto max-h-[380px] object-cover object-center block"
+            onerror="handleTourImageError(this, 'table-mountain', 'h-64 sm:h-80')"
+          />
+        </div>
+
         <!-- "Why Ride With S&S Super Serve" 3-Column Clean White Grid -->
         <div class="space-y-8">
           <div class="max-w-2xl">
             <span class="text-xs font-semibold uppercase tracking-wider" style="color: #1d4ed8;">Trusted Local Mobility</span>
-            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mt-1" style="color: #0f172a;">
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mt-1" style="color: #081629;">
               Why Ride With S&amp;S Super Serve
             </h2>
           </div>
@@ -604,7 +668,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
                   </svg>
                 </div>
-                <h3 class="font-heading font-bold text-lg mb-2" style="color: #0f172a;">Multi-Stop Door-to-Door Rides</h3>
+                <h3 class="font-heading font-bold text-lg mb-2" style="color: #081629;">Multi-Stop Door-to-Door Rides</h3>
                 <p class="text-sm leading-relaxed" style="color: #475569;">
                   Fast, dependable pickups across Cape Town's City Bowl, V&amp;A Waterfront, Sea Point, Camps Bay, Southern Suburbs, and Northern Suburbs with optional extra stops.
                 </p>
@@ -624,7 +688,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
                   </svg>
                 </div>
-                <h3 class="font-heading font-bold text-lg mb-2" style="color: #0f172a;">Punctual CPT Airport Transfers</h3>
+                <h3 class="font-heading font-bold text-lg mb-2" style="color: #081629;">Punctual CPT Airport Transfers</h3>
                 <p class="text-sm leading-relaxed" style="color: #475569;">
                   Flight-tracked arrivals and on-schedule hotel or home drop-offs at Cape Town International Airport (CPT) with generous luggage space.
                 </p>
@@ -649,7 +713,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
                   </svg>
                 </div>
-                <h3 class="font-heading font-bold text-lg mb-2" style="color: #0f172a;">Verified Cape Town Drivers</h3>
+                <h3 class="font-heading font-bold text-lg mb-2" style="color: #081629;">Verified Cape Town Drivers</h3>
                 <p class="text-sm leading-relaxed" style="color: #475569;">
                   Every trip is driven by a vetted, PDP-certified S&amp;S Super Serve driver who knows Greater Cape Town's routes and landmarks inside out.
                 </p>
@@ -668,14 +732,14 @@
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span class="text-xs font-semibold uppercase tracking-wider" style="color: #1d4ed8;">Cape Town Sightseeing</span>
-              <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mt-1" style="color: #0f172a;">
+              <h2 class="font-heading text-2xl sm:text-3xl font-extrabold mt-1" style="color: #081629;">
                 Popular Cape Town Tour Experiences
               </h2>
             </div>
             <a
               href="#tours"
               data-route="tours"
-              style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;"
+              style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #081629;"
               class="route-link inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-semibold text-sm hover:border-blue-700 transition-colors self-start sm:self-auto"
             >
               See All 10 Cape Town Tours →
@@ -688,14 +752,14 @@
               <div>
                 <a href="#tours" data-route="tours" class="route-link block rounded-xl overflow-hidden border border-slate-200 mb-4" style="background-color: #f0f9ff;">
                   <img
-                    src="ct-chapmans-peak.jfif"
+                    src="ct-peninsula-tour.jfif"
                     alt="Cape Peninsula Tour scenic coastline"
                     class="w-full h-44 object-cover block"
                     onerror="handleTourImageError(this, 'cape-peninsula', 'h-44')"
-                  />
+                  / loading="lazy" decoding="async">
                 </a>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8;">Full-Day Tour</span>
-                <h3 class="font-heading font-bold text-base mt-2.5" style="color: #0f172a;">Cape Peninsula Tour</h3>
+                <h3 class="font-heading font-bold text-base mt-2.5" style="color: #081629;">Cape Peninsula Tour</h3>
                 <p class="text-xs mt-1 leading-relaxed" style="color: #475569;">Cape Point, Cape of Good Hope &amp; Boulders Beach African penguins.</p>
               </div>
               <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
@@ -720,10 +784,10 @@
                     alt="Table Mountain and City Tour"
                     class="w-full h-44 object-cover block"
                     onerror="handleTourImageError(this, 'table-mountain', 'h-44')"
-                  />
+                  / loading="lazy" decoding="async">
                 </a>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8;">Half / Full-Day</span>
-                <h3 class="font-heading font-bold text-base mt-2.5" style="color: #0f172a;">Table Mountain &amp; City Tour</h3>
+                <h3 class="font-heading font-bold text-base mt-2.5" style="color: #081629;">Table Mountain &amp; City Tour</h3>
                 <p class="text-xs mt-1 leading-relaxed" style="color: #475569;">Table Mountain viewpoint, Bo-Kaap &amp; V&amp;A Waterfront.</p>
               </div>
               <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
@@ -748,10 +812,10 @@
                     alt="Cape Winelands Tour Stellenbosch Franschhoek Paarl"
                     class="w-full h-44 object-cover block"
                     onerror="handleTourImageError(this, 'winelands', 'h-44')"
-                  />
+                  / loading="lazy" decoding="async">
                 </a>
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold" style="background-color: #f0fdf4; color: #16a34a;">Full-Day Route</span>
-                <h3 class="font-heading font-bold text-base mt-2.5" style="color: #0f172a;">Cape Winelands Tour</h3>
+                <h3 class="font-heading font-bold text-base mt-2.5" style="color: #081629;">Cape Winelands Tour</h3>
                 <p class="text-xs mt-1 leading-relaxed" style="color: #475569;">Stellenbosch, Franschhoek &amp; Paarl vineyards and estates.</p>
               </div>
               <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
@@ -782,7 +846,7 @@
           <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
             Cape Town Transport Solutions
           </span>
-          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #0f172a;">
+          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #081629;">
             Core Services Tailored to Cape Town
           </h1>
           <p class="text-sm sm:text-base" style="color: #475569;">
@@ -793,7 +857,7 @@
         <div class="clean-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-1">
             <div class="text-xs font-semibold uppercase tracking-wider" style="color: #1d4ed8;">Cape Town &amp; Western Cape Service Area</div>
-            <p class="text-sm" style="color: #0f172a;">
+            <p class="text-sm" style="color: #081629;">
               City Bowl • V&amp;A Waterfront • Atlantic Seaboard • Southern &amp; Northern Suburbs • CPT Airport • Cape Winelands
             </p>
           </div>
@@ -822,12 +886,12 @@
                 </span>
               </div>
 
-              <h2 class="font-heading font-bold text-xl mb-2" style="color: #0f172a;">Daily E-Hailing &amp; Multi-Stop Rides</h2>
+              <h2 class="font-heading font-bold text-xl mb-2" style="color: #081629;">Daily E-Hailing &amp; Multi-Stop Rides</h2>
               <p class="text-sm leading-relaxed mb-5" style="color: #475569;">
                 Safe, on-demand point-to-point transport across Cape Town with the option to add multiple stops along your trip.
               </p>
 
-              <ul class="space-y-2.5 text-sm border-t border-slate-100 pt-4" style="color: #0f172a;">
+              <ul class="space-y-2.5 text-sm border-t border-slate-100 pt-4" style="color: #081629;">
                 <li class="flex items-center gap-2.5"><span style="color: #1d4ed8;" class="font-bold">✓</span><span>City Bowl, V&amp;A Waterfront, Sea Point &amp; Camps Bay</span></li>
                 <li class="flex items-center gap-2.5"><span style="color: #1d4ed8;" class="font-bold">✓</span><span>Claremont, Rondebosch, Century City &amp; Bellville</span></li>
                 <li class="flex items-center gap-2.5"><span style="color: #1d4ed8;" class="font-bold">✓</span><span>Add or reorder multiple stops with live distance updates</span></li>
@@ -857,12 +921,12 @@
                 </span>
               </div>
 
-              <h2 class="font-heading font-bold text-xl mb-2" style="color: #0f172a;">Airport Shuttles — CPT Terminal</h2>
+              <h2 class="font-heading font-bold text-xl mb-2" style="color: #081629;">Airport Shuttles — CPT Terminal</h2>
               <p class="text-sm leading-relaxed mb-5" style="color: #475569;">
                 Punctual meet &amp; greet airport transfers between Cape Town International Airport (CPT) and any hotel, guesthouse, or home.
               </p>
 
-              <ul class="space-y-2.5 text-sm border-t border-slate-100 pt-4" style="color: #0f172a;">
+              <ul class="space-y-2.5 text-sm border-t border-slate-100 pt-4" style="color: #081629;">
                 <li class="flex items-center gap-2.5"><span style="color: #1d4ed8;" class="font-bold">✓</span><span>Cape Town International Airport (CPT)</span></li>
                 <li class="flex items-center gap-2.5"><span style="color: #1d4ed8;" class="font-bold">✓</span><span>Real-time flight tracking for delayed arrivals</span></li>
                 <li class="flex items-center gap-2.5"><span style="color: #1d4ed8;" class="font-bold">✓</span><span>Sedans, executive vehicles &amp; group shuttle vans</span></li>
@@ -892,12 +956,12 @@
                 </span>
               </div>
 
-              <h2 class="font-heading font-bold text-xl mb-2" style="color: #0f172a;">Private Cape Town Tours</h2>
+              <h2 class="font-heading font-bold text-xl mb-2" style="color: #081629;">Private Cape Town Tours</h2>
               <p class="text-sm leading-relaxed mb-5" style="color: #475569;">
                 Bespoke private tours across the Cape Peninsula, Table Mountain, the Winelands, Hermanus, West Coast, and Atlantis Dunes.
               </p>
 
-              <ul class="space-y-2.5 text-sm border-t border-slate-100 pt-4" style="color: #0f172a;">
+              <ul class="space-y-2.5 text-sm border-t border-slate-100 pt-4" style="color: #081629;">
                 <li class="flex items-center gap-2.5"><span style="color: #1d4ed8;" class="font-bold">✓</span><span>10 curated Cape Town &amp; Western Cape experiences</span></li>
                 <li class="flex items-center gap-2.5"><span style="color: #1d4ed8;" class="font-bold">✓</span><span>Knowledgeable, PDP-certified local drivers</span></li>
                 <li class="flex items-center gap-2.5"><span style="color: #1d4ed8;" class="font-bold">✓</span><span>Unhurried stops for photos, wine tastings &amp; dining</span></li>
@@ -907,7 +971,7 @@
             <a
               href="#tours"
               data-route="tours"
-              style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;"
+              style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #081629;"
               class="route-link mt-7 block text-center w-full py-3 px-4 rounded-xl font-semibold text-sm hover:border-blue-700 transition-colors"
             >
               Browse Cape Town Tours
@@ -929,11 +993,11 @@
             <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
               Exclusively Cape Town &amp; Western Cape
             </span>
-            <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #0f172a;">
+            <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #081629;">
               Cape Town Private Tours &amp; Experiences
             </h1>
             <p class="text-sm sm:text-base" style="color: #475569;">
-              Discover Cape Town's iconic coastline, mountains, wine valleys, and adventure dunes with a private driver. Select any experience below to book or enquire directly on WhatsApp (<strong style="color: #0f172a;">079 315 2251</strong>).
+              Discover Cape Town's iconic coastline, mountains, wine valleys, and adventure dunes with a private driver. Select any experience below to book or enquire directly on WhatsApp (<strong style="color: #081629;">079 315 2251</strong>).
             </p>
           </div>
 
@@ -989,16 +1053,16 @@
             <div>
               <div class="rounded-xl overflow-hidden border border-slate-200 mb-5" style="background-color: #f0f9ff;">
                 <img
-                  src="ct-chapmans-peak.jfif"
+                  src="ct-peninsula-tour.jfif"
                   alt="Cape Peninsula Tour featuring Cape Point, Cape of Good Hope and Boulders Beach"
                   class="w-full h-44 object-cover block"
                   onerror="handleTourImageError(this, 'cape-peninsula', 'h-44')"
-                />
+                / loading="lazy" decoding="async">
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8;">
                 Full-Day Coastal Highlight
               </span>
-              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #0f172a;">
+              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #081629;">
                 Cape Peninsula Tour (Cape Point, Cape of Good Hope &amp; Boulders Beach)
               </h2>
               <p class="text-sm leading-relaxed mb-4" style="color: #475569;">
@@ -1035,12 +1099,12 @@
                   alt="Table Mountain and V&A Waterfront City Tour"
                   class="w-full h-44 object-cover block"
                   onerror="handleTourImageError(this, 'table-mountain', 'h-44')"
-                />
+                / loading="lazy" decoding="async">
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8;">
                 Half-Day / Full-Day
               </span>
-              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #0f172a;">
+              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #081629;">
                 Table Mountain &amp; City Tour
               </h2>
               <p class="text-sm leading-relaxed mb-4" style="color: #475569;">
@@ -1077,12 +1141,12 @@
                   alt="Cape Winelands Tour Stellenbosch Franschhoek Paarl"
                   class="w-full h-44 object-cover block"
                   onerror="handleTourImageError(this, 'winelands', 'h-44')"
-                />
+                / loading="lazy" decoding="async">
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #f0fdf4; color: #16a34a;">
                 Full-Day Wine Route
               </span>
-              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #0f172a;">
+              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #081629;">
                 Cape Winelands Tour (Stellenbosch, Franschhoek &amp; Paarl)
               </h2>
               <p class="text-sm leading-relaxed mb-4" style="color: #475569;">
@@ -1119,12 +1183,12 @@
                   alt="Cape Town City and Cultural Tour Bo-Kaap and Heritage Sites"
                   class="w-full h-44 object-cover block"
                   onerror="handleTourImageError(this, 'table-mountain', 'h-44')"
-                />
+                / loading="lazy" decoding="async">
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8;">
                 Heritage &amp; Culture
               </span>
-              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #0f172a;">
+              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #081629;">
                 Cape Town City &amp; Cultural Tour
               </h2>
               <p class="text-sm leading-relaxed mb-4" style="color: #475569;">
@@ -1161,12 +1225,12 @@
                   alt="Atlantis Dunes Adventure white sand dunes near Cape Town"
                   class="w-full h-44 object-cover block"
                   onerror="handleTourImageError(this, 'atlantis-dunes', 'h-44')"
-                />
+                / loading="lazy" decoding="async">
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #fef3c7; color: #92400e;">
                 Adventure Transfer &amp; Tour
               </span>
-              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #0f172a;">
+              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #081629;">
                 Atlantis Dunes Adventure
               </h2>
               <p class="text-sm leading-relaxed mb-4" style="color: #475569;">
@@ -1203,12 +1267,12 @@
                   alt="Hermanus Coastal and Whale-Watching Tour along Clarence Drive"
                   class="w-full h-44 object-cover block"
                   onerror="handleTourImageError(this, 'hermanus', 'h-44')"
-                />
+                / loading="lazy" decoding="async">
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8;">
                 Seasonal • Coastal Route
               </span>
-              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #0f172a;">
+              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #081629;">
                 Hermanus Coastal &amp; Whale-Watching Tour (Seasonal)
               </h2>
               <p class="text-sm leading-relaxed mb-4" style="color: #475569;">
@@ -1245,12 +1309,12 @@
                   alt="West Coast National Park and Langebaan Lagoon Day Tour"
                   class="w-full h-44 object-cover block"
                   onerror="handleTourImageError(this, 'west-coast', 'h-44')"
-                />
+                / loading="lazy" decoding="async">
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #f0fdf4; color: #16a34a;">
                 Full-Day Lagoon &amp; Nature
               </span>
-              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #0f172a;">
+              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #081629;">
                 West Coast &amp; Langebaan Day Tour
               </h2>
               <p class="text-sm leading-relaxed mb-4" style="color: #475569;">
@@ -1287,12 +1351,12 @@
                   alt="Chapman's Peak Scenic Drive winding coastal road"
                   class="w-full h-44 object-cover block"
                   onerror="handleTourImageError(this, 'chapmans-peak', 'h-44')"
-                />
+                / loading="lazy" decoding="async">
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8;">
                 Signature Coastal Drive
               </span>
-              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #0f172a;">
+              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #081629;">
                 Chapman's Peak Scenic Drive
               </h2>
               <p class="text-sm leading-relaxed mb-4" style="color: #475569;">
@@ -1329,12 +1393,12 @@
                   alt="Cape Town Sunset and Scenic Tour Signal Hill and Camps Bay"
                   class="w-full h-44 object-cover block"
                   onerror="handleTourImageError(this, 'sunset-scenic', 'h-44')"
-                />
+                / loading="lazy" decoding="async">
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #fef3c7; color: #92400e;">
                 Golden Hour Charter
               </span>
-              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #0f172a;">
+              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #081629;">
                 Cape Town Sunset &amp; Scenic Tour
               </h2>
               <p class="text-sm leading-relaxed mb-4" style="color: #475569;">
@@ -1367,16 +1431,16 @@
             <div>
               <div class="rounded-xl overflow-hidden border border-slate-200 mb-5" style="background-color: #f0f9ff;">
                 <img
-                  src="ct-kirstenbosch.jpg"
+                  src="ct-kirstenbosch.jfif"
                   alt="Private Customised Cape Town Tours Kirstenbosch and Constantia"
                   class="w-full h-44 object-cover block"
                   onerror="handleTourImageError(this, 'kirstenbosch', 'h-44')"
-                />
+                / loading="lazy" decoding="async">
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8;">
                 Bespoke Itinerary
               </span>
-              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #0f172a;">
+              <h2 class="font-heading font-bold text-lg mt-3 mb-2" style="color: #081629;">
                 Private Customised Cape Town Tours
               </h2>
               <p class="text-sm leading-relaxed mb-4" style="color: #475569;">
@@ -1418,7 +1482,7 @@
           <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
             Automatic Cape Town Route &amp; Multi-Stop Planner
           </span>
-          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #0f172a;">
+          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #081629;">
             Book a Ride, Airport Shuttle or Cape Town Tour
           </h1>
           <p class="text-sm sm:text-base max-w-2xl" style="color: #475569;">
@@ -1468,12 +1532,12 @@
               <form id="rideBookingForm" class="space-y-5" novalidate>
 
                 <div id="tourismSelectGroup" class="hidden">
-                  <label for="tourSelectInput" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">
+                  <label for="tourSelectInput" class="block text-xs font-semibold mb-1.5" style="color: #081629;">
                     Select Cape Town Tour Experience
                   </label>
                   <select
                     id="tourSelectInput"
-                    style="background-color: #ffffff; color: #0f172a;"
+                    style="background-color: #ffffff; color: #081629;"
                     class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700"
                   >
                     <option value="Cape Peninsula Tour (Cape Point, Cape of Good Hope & Boulders Beach)">Cape Peninsula Tour (Cape Point, Cape of Good Hope &amp; Boulders Beach)</option>
@@ -1505,7 +1569,7 @@
 
                   <!-- Pickup Location with Autocomplete -->
                   <div class="relative">
-                    <label for="pickupLocation" class="block text-xs font-semibold mb-1" style="color: #0f172a;">
+                    <label for="pickupLocation" class="block text-xs font-semibold mb-1" style="color: #081629;">
                       1. Pickup Location
                     </label>
                     <div class="relative">
@@ -1515,7 +1579,7 @@
                         autocomplete="off"
                         value="Cape Town International Airport (CPT)"
                         placeholder="Type a Cape Town address, hotel, or landmark..."
-                        style="background-color: #ffffff; color: #0f172a;"
+                        style="background-color: #ffffff; color: #081629;"
                         class="location-autocomplete-input w-full pl-9 pr-3.5 py-3 rounded-xl border border-slate-300 text-sm placeholder-slate-400 focus:outline-none focus:border-blue-700"
                       />
                       <span class="absolute left-3 top-3.5 w-2.5 h-2.5 rounded-full" style="background-color: #16a34a;"></span>
@@ -1528,7 +1592,7 @@
 
                   <!-- Final Destination with Autocomplete -->
                   <div class="relative">
-                    <label for="dropoffLocation" class="block text-xs font-semibold mb-1" style="color: #0f172a;">
+                    <label for="dropoffLocation" class="block text-xs font-semibold mb-1" style="color: #081629;">
                       Final Drop-off / Destination
                     </label>
                     <div class="relative">
@@ -1538,7 +1602,7 @@
                         autocomplete="off"
                         value="V&A Waterfront, Cape Town"
                         placeholder="Type destination in Cape Town or Western Cape..."
-                        style="background-color: #ffffff; color: #0f172a;"
+                        style="background-color: #ffffff; color: #081629;"
                         class="location-autocomplete-input w-full pl-9 pr-3.5 py-3 rounded-xl border border-slate-300 text-sm placeholder-slate-400 focus:outline-none focus:border-blue-700"
                       />
                       <span class="absolute left-3 top-3.5 w-2.5 h-2.5 rounded-full" style="background-color: #1d4ed8;"></span>
@@ -1550,16 +1614,16 @@
                   <div class="pt-1">
                     <div class="text-[11px] font-semibold mb-1.5" style="color: #475569;">Popular Cape Town Routes (Tap to fill):</div>
                     <div class="flex flex-wrap gap-1.5">
-                      <button type="button" data-quick-pickup="Cape Town International Airport (CPT)" data-quick-dropoff="V&A Waterfront, Cape Town" data-quick-mode="airport" class="quick-route-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-slate-300 hover:border-blue-700 transition-colors" style="background-color: #ffffff; color: #0f172a;">
+                      <button type="button" data-quick-pickup="Cape Town International Airport (CPT)" data-quick-dropoff="V&A Waterfront, Cape Town" data-quick-mode="airport" class="quick-route-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-slate-300 hover:border-blue-700 transition-colors" style="background-color: #ffffff; color: #081629;">
                         CPT Airport → V&amp;A Waterfront
                       </button>
-                      <button type="button" data-quick-pickup="Sea Point Promenade, Cape Town" data-quick-dropoff="Camps Bay Beachfront, Cape Town" data-quick-mode="ehailing" class="quick-route-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-slate-300 hover:border-blue-700 transition-colors" style="background-color: #ffffff; color: #0f172a;">
+                      <button type="button" data-quick-pickup="Sea Point Promenade, Cape Town" data-quick-dropoff="Camps Bay Beachfront, Cape Town" data-quick-mode="ehailing" class="quick-route-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-slate-300 hover:border-blue-700 transition-colors" style="background-color: #ffffff; color: #081629;">
                         Sea Point → Camps Bay
                       </button>
-                      <button type="button" data-quick-pickup="Cape Town City Bowl / CBD" data-quick-dropoff="Cape Point Nature Reserve" data-quick-mode="ehailing" class="quick-route-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-slate-300 hover:border-blue-700 transition-colors" style="background-color: #ffffff; color: #0f172a;">
+                      <button type="button" data-quick-pickup="Cape Town City Bowl / CBD" data-quick-dropoff="Cape Point Nature Reserve" data-quick-mode="ehailing" class="quick-route-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-slate-300 hover:border-blue-700 transition-colors" style="background-color: #ffffff; color: #081629;">
                         City Bowl → Cape Point
                       </button>
-                      <button type="button" data-quick-pickup="Cape Town International Airport (CPT)" data-quick-dropoff="Stellenbosch Central" data-quick-mode="airport" class="quick-route-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-slate-300 hover:border-blue-700 transition-colors" style="background-color: #ffffff; color: #0f172a;">
+                      <button type="button" data-quick-pickup="Cape Town International Airport (CPT)" data-quick-dropoff="Stellenbosch Central" data-quick-mode="airport" class="quick-route-pill px-2.5 py-1 rounded-full text-[11px] font-medium border border-slate-300 hover:border-blue-700 transition-colors" style="background-color: #ffffff; color: #081629;">
                         CPT Airport → Stellenbosch
                       </button>
                     </div>
@@ -1575,12 +1639,12 @@
                   <div class="flex items-center gap-4">
                     <div class="text-right">
                       <div class="text-[11px] font-semibold" style="color: #475569;">Est. Distance</div>
-                      <div class="font-heading font-extrabold text-base" style="color: #0f172a;" id="autoDistanceDisplay">19.4 km</div>
+                      <div class="font-heading font-extrabold text-base" style="color: #081629;" id="autoDistanceDisplay">19.4 km</div>
                     </div>
                     <div class="h-8 w-px bg-blue-200"></div>
                     <div class="text-right">
                       <div class="text-[11px] font-semibold" style="color: #475569;">Est. Travel Time</div>
-                      <div class="font-heading font-extrabold text-base" style="color: #0f172a;" id="autoDurationDisplay">24 mins</div>
+                      <div class="font-heading font-extrabold text-base" style="color: #081629;" id="autoDurationDisplay">24 mins</div>
                     </div>
                   </div>
                 </div>
@@ -1588,37 +1652,37 @@
                 <!-- Date, Time & Passenger Name -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label for="passengerName" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">
+                    <label for="passengerName" class="block text-xs font-semibold mb-1.5" style="color: #081629;">
                       Your Name
                     </label>
                     <input
                       id="passengerName"
                       type="text"
                       placeholder="e.g. Thabo / Sarah"
-                      style="background-color: #ffffff; color: #0f172a;"
+                      style="background-color: #ffffff; color: #081629;"
                       class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm placeholder-slate-400 focus:outline-none focus:border-blue-700"
                     />
                   </div>
                   <div>
-                    <label for="pickupDate" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">
+                    <label for="pickupDate" class="block text-xs font-semibold mb-1.5" style="color: #081629;">
                       Pickup Date
                     </label>
                     <input
                       id="pickupDate"
                       type="date"
-                      style="background-color: #ffffff; color: #0f172a;"
+                      style="background-color: #ffffff; color: #081629;"
                       class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700"
                     />
                   </div>
                   <div>
-                    <label for="pickupTime" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">
+                    <label for="pickupTime" class="block text-xs font-semibold mb-1.5" style="color: #081629;">
                       Pickup Time
                     </label>
                     <input
                       id="pickupTime"
                       type="time"
                       value="09:00"
-                      style="background-color: #ffffff; color: #0f172a;"
+                      style="background-color: #ffffff; color: #081629;"
                       class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700"
                     />
                   </div>
@@ -1626,12 +1690,12 @@
 
                 <!-- Vehicle Class -->
                 <div>
-                  <span class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">Vehicle Class</span>
+                  <span class="block text-xs font-semibold mb-1.5" style="color: #081629;">Vehicle Class</span>
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <label class="cursor-pointer">
                       <input type="radio" name="vehicleTier" value="Standard Sedan (1–4 Pax)" data-mult="1.0" checked class="sr-only tier-radio" />
                       <div class="tier-box p-3 rounded-xl text-center transition-colors" style="background-color: #eff6ff; border: 1px solid #1d4ed8;">
-                        <div class="text-xs font-bold" style="color: #0f172a;">Standard Sedan</div>
+                        <div class="text-xs font-bold" style="color: #081629;">Standard Sedan</div>
                         <div class="text-[11px] mt-0.5" style="color: #475569;">1–4 Pax</div>
                       </div>
                     </label>
@@ -1639,7 +1703,7 @@
                     <label class="cursor-pointer">
                       <input type="radio" name="vehicleTier" value="Executive Comfort (1–4 Pax)" data-mult="1.3" class="sr-only tier-radio" />
                       <div class="tier-box p-3 rounded-xl text-center transition-colors" style="background-color: #ffffff; border: 1px solid #cbd5e1;">
-                        <div class="text-xs font-bold" style="color: #0f172a;">Executive Comfort</div>
+                        <div class="text-xs font-bold" style="color: #081629;">Executive Comfort</div>
                         <div class="text-[11px] mt-0.5" style="color: #475569;">1–4 Pax</div>
                       </div>
                     </label>
@@ -1647,7 +1711,7 @@
                     <label class="cursor-pointer">
                       <input type="radio" name="vehicleTier" value="Group Shuttle / Tour Van (5–13 Pax)" data-mult="1.65" class="sr-only tier-radio" />
                       <div class="tier-box p-3 rounded-xl text-center transition-colors" style="background-color: #ffffff; border: 1px solid #cbd5e1;">
-                        <div class="text-xs font-bold" style="color: #0f172a;">Group Shuttle Van</div>
+                        <div class="text-xs font-bold" style="color: #081629;">Group Shuttle Van</div>
                         <div class="text-[11px] mt-0.5" style="color: #475569;">5–13 Pax</div>
                       </div>
                     </label>
@@ -1664,7 +1728,7 @@
               <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                   <div class="text-xs font-semibold uppercase tracking-wider" style="color: #1d4ed8;">Complete Journey Summary</div>
-                  <div id="summaryServiceTitle" class="font-heading font-bold text-base mt-0.5" style="color: #0f172a;">Point-to-Point Ride</div>
+                  <div id="summaryServiceTitle" class="font-heading font-bold text-base mt-0.5" style="color: #081629;">Point-to-Point Ride</div>
                 </div>
                 <span class="px-2.5 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8;">
                   Cape Town
@@ -1676,19 +1740,19 @@
               <div class="space-y-2.5 text-sm">
                 <div class="flex justify-between gap-2">
                   <span style="color: #475569;">Total Distance</span>
-                  <span id="summaryDistanceText" class="font-bold" style="color: #0f172a;">19.4 km</span>
+                  <span id="summaryDistanceText" class="font-bold" style="color: #081629;">19.4 km</span>
                 </div>
                 <div class="flex justify-between gap-2">
                   <span style="color: #475569;">Estimated Travel Time</span>
-                  <span id="summaryDurationText" class="font-bold" style="color: #0f172a;">24 mins</span>
+                  <span id="summaryDurationText" class="font-bold" style="color: #081629;">24 mins</span>
                 </div>
                 <div class="flex justify-between gap-2">
                   <span style="color: #475569;">Vehicle Class</span>
-                  <span id="summaryVehicleText" class="font-semibold text-right" style="color: #0f172a;">Standard Sedan (1–4 Pax)</span>
+                  <span id="summaryVehicleText" class="font-semibold text-right" style="color: #081629;">Standard Sedan (1–4 Pax)</span>
                 </div>
                 <div class="flex justify-between gap-2">
                   <span style="color: #475569;">Date &amp; Time</span>
-                  <span id="summaryScheduleText" class="font-semibold text-right" style="color: #0f172a;">Flexible</span>
+                  <span id="summaryScheduleText" class="font-semibold text-right" style="color: #081629;">Flexible</span>
                 </div>
               </div>
 
@@ -1697,7 +1761,7 @@
                   <div class="text-xs font-semibold" style="color: #1d4ed8;" id="fareBoxLabel">Estimated Trip Fare</div>
                   <div class="text-[11px]" style="color: #475569;" id="fareBoxSubLabel">Based on automatic route distance</div>
                 </div>
-                <div id="estimatedFareTotal" class="font-heading text-2xl sm:text-3xl font-extrabold" style="color: #0f172a;">
+                <div id="estimatedFareTotal" class="font-heading text-2xl sm:text-3xl font-extrabold" style="color: #081629;">
                   R250
                 </div>
               </div>
@@ -1718,7 +1782,7 @@
                 <button
                   type="button"
                   id="bookEmailBtn"
-                  style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;"
+                  style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #081629;"
                   class="w-full py-3 px-4 rounded-xl font-semibold text-xs hover:border-blue-700 transition-colors"
                 >
                   ✉ Send Booking Enquiry via Email (superserve02@gmail.com)
@@ -1732,7 +1796,7 @@
     </section>
 
     <!-- ===================================================================
-         PAGE 5: OUR TEAM (#team — Subtle, Uncluttered 25-Driver Directory)
+         PAGE 5: OUR TEAM (#team — Subtle, Uncluttered 19-Driver Directory)
     ==================================================================== -->
     <section id="page-team" data-page="team" class="page-view hidden py-12 sm:py-16" style="background-color: #ffffff !important;">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
@@ -1742,7 +1806,7 @@
           <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
             Verified Cape Town Fleet &amp; Drivers
           </span>
-          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #0f172a;">
+          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #081629;">
             Meet the S&amp;S Super Serve Team
           </h1>
           <p class="text-sm sm:text-base" style="color: #475569;">
@@ -1758,13 +1822,13 @@
               alt="S&S Super Serve Transport Solutions Cape Town Team"
               class="w-full max-h-[440px] object-cover object-center block"
               onerror="handleTeamGroupError(this)"
-            />
+            / loading="lazy" decoding="async">
           </div>
           <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div class="font-heading font-bold text-base" style="color: #0f172a;">S&amp;S Super Serve Operations &amp; Driver Fleet</div>
+              <div class="font-heading font-bold text-base" style="color: #081629;">S&amp;S Super Serve Operations &amp; Driver Fleet</div>
               <p class="text-xs mt-0.5" style="color: #475569;">
-                Licensed South African Drivers • Valid PDP • Cape Town Airport, City &amp; Private Tour Specialists
+                Licensed South African Drivers • Valid PDP • Flexible Fleet-Wide Service
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2 text-xs font-semibold flex-shrink-0">
@@ -1778,27 +1842,18 @@
         <div class="space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="font-heading font-extrabold text-xl" style="color: #0f172a;">Verified Driver Roster (19 Drivers)</h2>
+              <h2 class="font-heading font-extrabold text-xl" style="color: #081629;">Verified Driver Roster (19 Drivers)</h2>
               <p class="text-xs mt-0.5" style="color: #475569;">
-                Clean, compact profiles of our active Cape Town drivers.
+                Meet our fleet leader and 18 professional drivers. Drivers may be assigned across all S&amp;S services.
               </p>
             </div>
 
-            <!-- Subtle Zone Filter -->
-            <div class="inline-flex flex-wrap gap-1.5" role="tablist" aria-label="Filter Drivers by Zone">
-              <button type="button" data-driver-zone="all" class="driver-zone-pill px-3 py-1.5 rounded-full text-xs font-semibold" style="background-color: #1d4ed8; color: #ffffff; border: 1px solid #1d4ed8;">
-                All Drivers (19)
-              </button>
-              <button type="button" data-driver-zone="airport" class="driver-zone-pill px-3 py-1.5 rounded-full text-xs font-semibold" style="background-color: #ffffff; color: #475569; border: 1px solid #cbd5e1;">
-                CPT Airport &amp; City
-              </button>
-              <button type="button" data-driver-zone="tours" class="driver-zone-pill px-3 py-1.5 rounded-full text-xs font-semibold" style="background-color: #ffffff; color: #475569; border: 1px solid #cbd5e1;">
-                Tours &amp; Winelands
-              </button>
+            <div class="rounded-2xl p-4 sm:p-5 border" style="background-color:#F1F3F5;border-color:#C0C7CE;">
+              <div class="font-heading font-bold text-sm sm:text-base" style="color:#081629;">Fleet leadership</div>
+              <p class="text-xs mt-1" style="color:#526174;">Our fleet leader supports the operations and coordination of the driver team.</p>
             </div>
-          </div>
 
-          <!-- Compact 3-Column Grid (Shows 6 initially so page stays uncluttered) -->
+          <!-- Driver directory: Fleet Leader first, followed by Drivers 1–18 -->
           <div id="driverDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
 
           <!-- Expand / Collapse Toggle -->
@@ -1806,7 +1861,7 @@
             <button
               type="button"
               id="toggleAllDriversBtn"
-              style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;"
+              style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #081629;"
               class="px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm hover:border-blue-700 transition-colors"
             >
               Show All Drivers (19)
@@ -1827,11 +1882,11 @@
           <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
             We Are Hiring! • Cape Town Fleet Expansion
           </span>
-          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #0f172a;">
+          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #081629;">
             Driver Needed — Join S&amp;S Super Serve!
           </h1>
           <p class="text-sm sm:text-base max-w-2xl" style="color: #475569;">
-            S&amp;S Super Serve Transport Solutions is growing our Cape Town team. Apply quickly below or send your CV directly via WhatsApp (<strong style="color: #0f172a;">079 315 2251</strong>) or email (<strong style="color: #1d4ed8;">superserve02@gmail.com</strong>).
+            S&amp;S Super Serve Transport Solutions is growing our Cape Town team. Apply quickly below or send your CV directly via WhatsApp (<strong style="color: #081629;">079 315 2251</strong>) or email (<strong style="color: #1d4ed8;">superserve02@gmail.com</strong>).
           </p>
         </div>
 
@@ -1841,10 +1896,10 @@
             <div class="clean-card rounded-2xl p-6 space-y-5">
               <div>
                 <div class="text-xs font-semibold uppercase tracking-wider" style="color: #1d4ed8;">Applicant Criteria</div>
-                <h2 class="font-heading font-bold text-lg mt-1" style="color: #0f172a;">Driver Requirements</h2>
+                <h2 class="font-heading font-bold text-lg mt-1" style="color: #081629;">Driver Requirements</h2>
               </div>
 
-              <ul class="space-y-3 text-sm" style="color: #0f172a;">
+              <ul class="space-y-3 text-sm" style="color: #081629;">
                 <li class="flex items-start gap-2.5">
                   <span class="font-bold" style="color: #1d4ed8;">✓</span>
                   <span>Must have a <strong>valid South African driver's license</strong></span>
@@ -1866,7 +1921,7 @@
               <div class="p-4 rounded-xl text-xs leading-relaxed space-y-2" style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #475569;">
                 <div class="font-semibold" style="color: #1d4ed8;">Simple 2-Step Application</div>
                 <p>
-                  Submit the express form on the right. WhatsApp will open directly to <strong style="color: #0f172a;">079 315 2251</strong> with your Driver application pre-filled—simply attach your <strong style="color: #0f172a;">CV</strong> and hit send.
+                  Submit the express form on the right. WhatsApp will open directly to <strong style="color: #081629;">079 315 2251</strong> with your Driver application pre-filled—simply attach your <strong style="color: #081629;">CV</strong> and hit send.
                 </p>
                 <p class="pt-1 border-t border-slate-100">
                   Or email your CV to <a href="mailto:superserve02@gmail.com" class="font-semibold hover:underline" style="color: #1d4ed8;">superserve02@gmail.com</a>.
@@ -1877,45 +1932,45 @@
 
           <div class="lg:col-span-7">
             <div class="clean-card rounded-2xl p-6 sm:p-8">
-              <h2 class="font-heading font-bold text-lg mb-5" style="color: #0f172a;">Driver Express Application</h2>
+              <h2 class="font-heading font-bold text-lg mb-5" style="color: #081629;">Driver Express Application</h2>
 
               <form id="driverCareerForm" class="space-y-4" novalidate>
                 <div>
-                  <label for="driverFullName" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">
+                  <label for="driverFullName" class="block text-xs font-semibold mb-1.5" style="color: #081629;">
                     Full Name &amp; Surname
                   </label>
                   <input
                     id="driverFullName"
                     type="text"
                     placeholder="e.g. Sipho Ndlovu"
-                    style="background-color: #ffffff; color: #0f172a;"
+                    style="background-color: #ffffff; color: #081629;"
                     class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm placeholder-slate-400 focus:outline-none focus:border-blue-700"
                   />
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="driverPhone" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">
+                    <label for="driverPhone" class="block text-xs font-semibold mb-1.5" style="color: #081629;">
                       Contact Number
                     </label>
                     <input
                       id="driverPhone"
                       type="tel"
                       placeholder="e.g. 072 123 4567"
-                      style="background-color: #ffffff; color: #0f172a;"
+                      style="background-color: #ffffff; color: #081629;"
                       class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm placeholder-slate-400 focus:outline-none focus:border-blue-700"
                     />
                   </div>
 
                   <div>
-                    <label for="driverResidence" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">
+                    <label for="driverResidence" class="block text-xs font-semibold mb-1.5" style="color: #081629;">
                       Area / Suburb in Cape Town
                     </label>
                     <input
                       id="driverResidence"
                       type="text"
                       placeholder="e.g. Bellville, Claremont, Sea Point"
-                      style="background-color: #ffffff; color: #0f172a;"
+                      style="background-color: #ffffff; color: #081629;"
                       class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm placeholder-slate-400 focus:outline-none focus:border-blue-700"
                     />
                   </div>
@@ -1923,12 +1978,12 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="driverLicenseType" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">
+                    <label for="driverLicenseType" class="block text-xs font-semibold mb-1.5" style="color: #081629;">
                       Driver's License Code
                     </label>
                     <select
                       id="driverLicenseType"
-                      style="background-color: #ffffff; color: #0f172a;"
+                      style="background-color: #ffffff; color: #081629;"
                       class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700"
                     >
                       <option value="Code 10">Code 10</option>
@@ -1938,12 +1993,12 @@
                   </div>
 
                   <div>
-                    <label for="driverPdpStatus" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">
+                    <label for="driverPdpStatus" class="block text-xs font-semibold mb-1.5" style="color: #081629;">
                       PDP Status
                     </label>
                     <select
                       id="driverPdpStatus"
-                      style="background-color: #ffffff; color: #0f172a;"
+                      style="background-color: #ffffff; color: #081629;"
                       class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700"
                     >
                       <option value="Valid PDP">Valid PDP</option>
@@ -1961,7 +2016,7 @@
                     class="mt-0.5 w-4 h-4 accent-blue-700 rounded cursor-pointer"
                   />
                   <span class="text-xs leading-relaxed" style="color: #475569;">
-                    I understand I should attach my <strong style="color: #0f172a;">CV</strong> in WhatsApp (<strong style="color: #0f172a;">079 315 2251</strong>) or email it to <strong style="color: #0f172a;">superserve02@gmail.com</strong>.
+                    I understand I should attach my <strong style="color: #081629;">CV</strong> in WhatsApp (<strong style="color: #081629;">079 315 2251</strong>) or email it to <strong style="color: #081629;">superserve02@gmail.com</strong>.
                   </span>
                 </label>
 
@@ -1980,7 +2035,7 @@
                   <button
                     type="button"
                     id="driverEmailApplyBtn"
-                    style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;"
+                    style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #081629;"
                     class="w-full py-3 px-4 rounded-xl font-semibold text-xs hover:border-blue-700 transition-colors"
                   >
                     ✉ Apply via Email (superserve02@gmail.com)
@@ -2004,7 +2059,7 @@
           <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold" style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
             24/7 Cape Town Dispatch &amp; Enquiries
           </span>
-          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #0f172a;">
+          <h1 class="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight" style="color: #081629;">
             Contact S&amp;S Super Serve Transport Solutions
           </h1>
           <p class="text-sm sm:text-base max-w-2xl" style="color: #475569;">
@@ -2017,7 +2072,7 @@
           <div class="lg:col-span-5">
             <div class="clean-card rounded-2xl p-6 space-y-4">
               <div class="text-xs font-semibold uppercase tracking-wider" style="color: #1d4ed8;">Direct Contact Details</div>
-              <h2 class="font-heading font-bold text-lg" style="color: #0f172a;">Cape Town Dispatch Desk</h2>
+              <h2 class="font-heading font-bold text-lg" style="color: #081629;">Cape Town Dispatch Desk</h2>
 
               <a
                 href="https://wa.me/27793152251"
@@ -2026,12 +2081,14 @@
                 class="flex items-center gap-3.5 p-4 rounded-xl transition-opacity hover:opacity-95"
                 style="background-color: #f0fdf4; border: 1px solid #bbf7d0;"
               >
-                <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs flex-shrink-0" style="background-color: #16a34a; color: #ffffff;">
-                  WA
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background-color: #25D366; color: #ffffff;">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.262h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.664-1.037-5.168-2.921-7.051A9.903 9.903 0 0 0 12.031 2zm5.816 14.273c-.246.691-1.434 1.324-1.988 1.406-.512.078-1.16.109-1.871-.117-.434-.137-.988-.32-1.699-.629-2.988-1.289-4.938-4.301-5.086-4.5-.148-.199-1.215-1.617-1.215-3.086 0-1.469.77-2.191 1.043-2.488.273-.297.598-.371.797-.371.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.844 2.063.918 2.211.074.148.125.324.023.523-.098.199-.148.324-.297.496-.148.176-.312.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.148 1.023 2.113 1.34 2.41 1.488.297.148.473.125.648-.074.176-.199.746-.871.945-1.168.199-.297.398-.246.672-.148.273.098 1.742.82 2.039.969.297.148.496.223.57.348.074.125.074.723-.172 1.414z"/>
+                  </svg>
                 </div>
                 <div>
                   <div class="text-xs font-semibold" style="color: #16a34a;">WhatsApp &amp; Phone (24/7)</div>
-                  <div class="font-heading font-extrabold text-base" style="color: #0f172a;">079 315 2251</div>
+                  <div class="font-heading font-extrabold text-base" style="color: #081629;">079 315 2251</div>
                 </div>
               </a>
 
@@ -2045,37 +2102,79 @@
                 </div>
                 <div class="min-w-0">
                   <div class="text-xs font-semibold" style="color: #1d4ed8;">Official Email</div>
-                  <div class="font-heading font-extrabold text-sm sm:text-base truncate" style="color: #0f172a;">superserve02@gmail.com</div>
+                  <div class="font-heading font-extrabold text-sm sm:text-base truncate" style="color: #081629;">superserve02@gmail.com</div>
                 </div>
               </a>
 
               <div class="p-4 rounded-xl border border-slate-200 text-xs leading-relaxed space-y-1" style="background-color: #ffffff; color: #475569;">
-                <div class="font-bold" style="color: #0f172a;">Operating Region</div>
+                <div class="font-bold" style="color: #081629;">Operating Region</div>
                 <p>Greater Cape Town, Cape Town International Airport (CPT), Cape Peninsula, Cape Winelands, Hermanus &amp; West Coast.</p>
+              </div>
+
+              <!-- Social Media Links with Recognizable Logos -->
+              <div class="p-4 rounded-xl border border-slate-200 text-xs space-y-3" style="background-color: #ffffff;">
+                <div class="font-bold" style="color: #081629;">Follow Us on Social Media</div>
+                <div class="grid grid-cols-1 gap-2.5">
+                  <a
+                    href="https://www.instagram.com/superserve.solutions/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-3 p-2.5 rounded-xl border border-pink-100 hover:opacity-95 transition-opacity"
+                    style="background-color: #fdf2f8;"
+                  >
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #ffffff;">
+                      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="font-bold text-xs" style="color: #081629;">Instagram</div>
+                      <div class="text-[11px] truncate" style="color: #be185d;">@superserve.solutions</div>
+                    </div>
+                  </a>
+
+                  <a
+                    href="https://www.facebook.com/people/SuperServe-TransportSolutions/pfbid0B4CTSWByM8dAGzCsAF8DgUREULrcHVefibRBCsXGaZtJLzqoEPXnUtkFDQE51Xiyl/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-3 p-2.5 rounded-xl border border-blue-100 hover:opacity-95 transition-opacity"
+                    style="background-color: #eff6ff;"
+                  >
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background-color: #1877F2; color: #ffffff;">
+                      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                      </svg>
+                    </span>
+                    <div class="min-w-0">
+                      <div class="font-bold text-xs" style="color: #081629;">Facebook</div>
+                      <div class="text-[11px] truncate" style="color: #1d4ed8;">SuperServe TransportSolutions</div>
+                    </div>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="lg:col-span-7">
             <div class="clean-card rounded-2xl p-6 sm:p-8">
-              <h2 class="font-heading font-bold text-lg mb-1" style="color: #0f172a;">Send an Enquiry</h2>
-              <p class="text-xs mb-5" style="color: #475569;">Your message is formatted automatically for WhatsApp (<strong style="color: #0f172a;">079 315 2251</strong>) or Email (<strong style="color: #0f172a;">superserve02@gmail.com</strong>).</p>
+              <h2 class="font-heading font-bold text-lg mb-1" style="color: #081629;">Send an Enquiry</h2>
+              <p class="text-xs mb-5" style="color: #475569;">Your message is formatted automatically for WhatsApp (<strong style="color: #081629;">079 315 2251</strong>) or Email (<strong style="color: #081629;">superserve02@gmail.com</strong>).</p>
 
               <form id="contactPageForm" class="space-y-4" novalidate>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="contactSenderName" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">Full Name</label>
-                    <input id="contactSenderName" type="text" placeholder="Your name" style="background-color: #ffffff; color: #0f172a;" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700" />
+                    <label for="contactSenderName" class="block text-xs font-semibold mb-1.5" style="color: #081629;">Full Name</label>
+                    <input id="contactSenderName" type="text" placeholder="Your name" style="background-color: #ffffff; color: #081629;" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700" />
                   </div>
                   <div>
-                    <label for="contactSenderPhone" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">Your Phone / WhatsApp</label>
-                    <input id="contactSenderPhone" type="tel" placeholder="e.g. 079 000 0000" style="background-color: #ffffff; color: #0f172a;" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700" />
+                    <label for="contactSenderPhone" class="block text-xs font-semibold mb-1.5" style="color: #081629;">Your Phone / WhatsApp</label>
+                    <input id="contactSenderPhone" type="tel" placeholder="e.g. 079 000 0000" style="background-color: #ffffff; color: #081629;" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700" />
                   </div>
                 </div>
 
                 <div>
-                  <label for="contactTopic" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">Enquiry Topic</label>
-                  <select id="contactTopic" style="background-color: #ffffff; color: #0f172a;" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700">
+                  <label for="contactTopic" class="block text-xs font-semibold mb-1.5" style="color: #081629;">Enquiry Topic</label>
+                  <select id="contactTopic" style="background-color: #ffffff; color: #081629;" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700">
                     <option value="Cape Town Tour Quote">Cape Town Tour Quote</option>
                     <option value="CPT Airport Shuttle Booking">CPT Airport Shuttle Booking</option>
                     <option value="Multi-Stop Ride / Corporate Transport">Multi-Stop Ride / Corporate Transport</option>
@@ -2084,8 +2183,8 @@
                 </div>
 
                 <div>
-                  <label for="contactMessageBody" class="block text-xs font-semibold mb-1.5" style="color: #0f172a;">Message Details</label>
-                  <textarea id="contactMessageBody" rows="4" placeholder="Tell us your preferred date, group size, pickup area, or question..." style="background-color: #ffffff; color: #0f172a;" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700"></textarea>
+                  <label for="contactMessageBody" class="block text-xs font-semibold mb-1.5" style="color: #081629;">Message Details</label>
+                  <textarea id="contactMessageBody" rows="4" placeholder="Tell us your preferred date, group size, pickup area, or question..." style="background-color: #ffffff; color: #081629;" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-700"></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -2107,34 +2206,39 @@
   </main>
 
   <!-- =====================================================================
-       PURE-WHITE FOOTER (With Uncropped S&S Super Serve Logo)
+       NAVY-BANNER FOOTER
   ====================================================================== -->
-  <footer class="border-t border-slate-200 py-10" style="background-color: #ffffff !important; color: #0f172a !important;">
+  <footer class="py-10 ss-footer">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
       <div class="flex items-center gap-4">
         <img
           src="s&s_logo.jpg"
           alt="S&S Super Serve Transport Solutions Logo"
-          class="h-16 w-auto object-contain block flex-shrink-0"
-          style="background-color: #ffffff;"
+          class="h-16 w-auto object-contain block flex-shrink-0 rounded-xl bg-white p-1"
           onerror="handleLogoFallback(this, 'h-16 w-auto flex-shrink-0')"
         />
         <div>
-          <div class="font-heading font-bold text-sm" style="color: #0f172a;">S&amp;S Super Serve Transport Solutions</div>
-          <div class="text-xs mt-0.5" style="color: #475569;">Cape Town • 24/7 Dispatch</div>
+          <div class="font-heading font-bold text-sm" style="color: #ffffff;">S&amp;S Super Serve Transport Solutions</div>
+          <div class="text-xs mt-0.5" style="color: #bae6fd;">Cape Town • 24/7 Dispatch</div>
         </div>
       </div>
 
-      <div class="text-xs sm:text-right space-y-1.5" style="color: #475569;">
-        <div class="flex flex-wrap items-center sm:justify-end gap-3">
-          <a href="https://wa.me/27793152251" target="_blank" rel="noopener noreferrer" class="font-bold hover:underline" style="color: #16a34a;">
-            WhatsApp / Phone: 079 315 2251
+      <div class="text-xs sm:text-right space-y-2.5" style="color: #D5DCE4;">
+        <div class="ss-social-links" aria-label="Connect with S&S Super Serve">
+          <a class="ss-social-icon whatsapp" href="https://wa.me/27793152251" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp S&S Super Serve">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.8 9.8 0 0 0-8.45 14.76L2.3 22l5.38-1.26A9.8 9.8 0 1 0 12.04 2Zm0 17.8a8 8 0 0 1-4.08-1.12l-.29-.17-3.2.75.78-3.12-.19-.31A8 8 0 1 1 12.04 19.8Zm4.4-5.98c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.02-.37.1-.49.11-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.15 1.51.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
           </a>
-          <span>•</span>
-          <a href="mailto:superserve02@gmail.com" class="font-semibold hover:underline" style="color: #1d4ed8;">
-            superserve02@gmail.com
+          <a class="ss-social-icon instagram" href="https://www.instagram.com/superserve.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Instagram S&S Super Serve">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm0 2A3.8 3.8 0 0 0 4 7.8v8.4A3.8 3.8 0 0 0 7.8 20h8.4a3.8 3.8 0 0 0 3.8-3.8V7.8A3.8 3.8 0 0 0 16.2 4H7.8ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.25a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/></svg>
+          </a>
+          <a class="ss-social-icon facebook" href="https://www.facebook.com/people/SuperServe-TransportSolutions/pfbid0B4CTSWByM8dAGzCsAF8DgUREULrcHVefibRBCsXGaZtJLzqoEPXnUtkFDQE51Xiyl/" target="_blank" rel="noopener noreferrer" aria-label="Facebook S&S Super Serve">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 22v-8.9h3l.45-3.47H13.4V7.42c0-1 .28-1.68 1.72-1.68H17V2.64C16.18 2.55 15.35 2.5 14.52 2.5c-2.46 0-4.14 1.5-4.14 4.25v2.88H7.6v3.47h2.78V22h3.02Z"/></svg>
+          </a>
+          <a class="ss-social-icon email" href="mailto:superserve02@gmail.com" aria-label="Email S&S Super Serve">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm9 8.1L20.5 6h-17L12 12.1Zm0 2.45L3 8.1V18h18V8.1l-9 6.45Z"/></svg>
           </a>
         </div>
+        <div class="text-xs" style="color:#D5DCE4;">superserve02@gmail.com · 079 315 2251</div>
         <div>© <span id="footerYear"></span> S&amp;S Super Serve Transport Solutions. All rights reserved.</div>
       </div>
     </div>
@@ -2144,14 +2248,14 @@
   <div
     id="statusToast"
     class="fixed bottom-5 right-5 z-50 hidden max-w-sm p-4 rounded-2xl border border-slate-200"
-    style="background-color: #ffffff !important; color: #0f172a !important; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);"
+    style="background-color: #ffffff !important; color: #081629 !important; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);"
     role="status"
     aria-live="polite"
   >
     <div class="flex items-start gap-3">
       <span class="w-2.5 h-2.5 rounded-full mt-1.5 flex-shrink-0" style="background-color: #16a34a;"></span>
       <div class="text-xs leading-relaxed">
-        <div id="statusToastTitle" class="font-bold" style="color: #0f172a;">Notice</div>
+        <div id="statusToastTitle" class="font-bold" style="color: #081629;">Notice</div>
         <div id="statusToastMsg" class="mt-0.5" style="color: #475569;"></div>
       </div>
     </div>
@@ -2169,32 +2273,32 @@
       let intermediateStops = [];
 
       // =====================================================================
-      // VERIFIED 19-DRIVER ROSTER (Matches exact folder filenames: driver1.JPG … driver19.JPG)
-      // Update driver names anytime to match each team member's first name!
+      // S&S DRIVER ROSTER — FLEET LEADER + DRIVERS 1–18
+      // driver11.JPG is the Fleet Leader portrait. The remaining photos are
+      // displayed sequentially as Driver #01 through Driver #18.
       // =====================================================================
       const TEAM_DRIVERS = [
-        { id: 1, name: 'S&S Fleet Lead', role: 'Operations & Senior Driver', zone: 'airport', zoneLabel: 'CPT Airport & City', photo: 'driver11.JPG', altPhoto: 'driver1.jpg', initials: 'SL' },
-        { id: 2, name: 'Driver #02', role: 'Verified PDP Driver', zone: 'airport', zoneLabel: 'CPT Airport & City', photo: 'driver2.JPG', altPhoto: 'driver2.jpg', initials: 'D2' },
-        { id: 3, name: 'Driver #03', role: 'Verified PDP Driver', zone: 'tours', zoneLabel: 'Tours & Winelands', photo: 'driver3.JPG', altPhoto: 'driver3.jpg', initials: 'D3' },
-        { id: 4, name: 'Driver #04', role: 'Verified PDP Driver', zone: 'airport', zoneLabel: 'CPT Airport & City', photo: 'driver4.JPG', altPhoto: 'driver4.jpg', initials: 'D4' },
-        { id: 5, name: 'Driver #05', role: 'Verified PDP Driver', zone: 'tours', zoneLabel: 'Tours & Winelands', photo: 'driver5.JPG', altPhoto: 'driver5.jpg', initials: 'D5' },
-        { id: 6, name: 'Driver #06', role: 'Verified PDP Driver', zone: 'airport', zoneLabel: 'CPT Airport & City', photo: 'driver6.JPG', altPhoto: 'driver6.jpg', initials: 'D6' },
-        { id: 7, name: 'Driver #07', role: 'Verified PDP Driver', zone: 'tours', zoneLabel: 'Tours & Winelands', photo: 'driver7.JPG', altPhoto: 'driver7.jpg', initials: 'D7' },
-        { id: 8, name: 'Driver #08', role: 'Verified PDP Driver', zone: 'airport', zoneLabel: 'CPT Airport & City', photo: 'driver8.JPG', altPhoto: 'driver8.jpg', initials: 'D8' },
-        { id: 9, name: 'Driver #09', role: 'Verified PDP Driver', zone: 'tours', zoneLabel: 'Tours & Winelands', photo: 'driver9.JPG', altPhoto: 'driver9.jpg', initials: 'D9' },
-        { id: 10, name: 'Driver #10', role: 'Verified PDP Driver', zone: 'airport', zoneLabel: 'CPT Airport & City', photo: 'driver10.JPG', altPhoto: 'driver10.jpg', initials: '10' },
-        { id: 11, name: 'Driver #11', role: 'Verified PDP Driver', zone: 'tours', zoneLabel: 'Tours & Winelands', photo: 'driver1.JPG', altPhoto: 'driver11.jpg', initials: '11' },
-        { id: 12, name: 'Driver #12', role: 'Verified PDP Driver', zone: 'airport', zoneLabel: 'CPT Airport & City', photo: 'driver12.JPG', altPhoto: 'driver12.jpg', initials: '12' },
-        { id: 13, name: 'Driver #13', role: 'Verified PDP Driver', zone: 'tours', zoneLabel: 'Tours & Winelands', photo: 'driver13.JPG', altPhoto: 'driver13.jpg', initials: '13' },
-        { id: 14, name: 'Driver #14', role: 'Verified PDP Driver', zone: 'airport', zoneLabel: 'CPT Airport & City', photo: 'driver14.JPG', altPhoto: 'driver14.jpg', initials: '14' },
-        { id: 15, name: 'Driver #15', role: 'Verified PDP Driver', zone: 'tours', zoneLabel: 'Tours & Winelands', photo: 'driver15.JPG', altPhoto: 'driver15.jpg', initials: '15' },
-        { id: 16, name: 'Driver #16', role: 'Verified PDP Driver', zone: 'airport', zoneLabel: 'CPT Airport & City', photo: 'driver16.JPG', altPhoto: 'driver16.jpg', initials: '16' },
-        { id: 17, name: 'Driver #17', role: 'Verified PDP Driver', zone: 'airport', zoneLabel: 'CPT Airport & City', photo: 'driver17.JPG', altPhoto: 'driver17.jpg', initials: '17' },
-        { id: 18, name: 'Driver #18', role: 'Verified PDP Driver', zone: 'tours', zoneLabel: 'Tours & Winelands', photo: 'driver18.JPG', altPhoto: 'driver18.jpg', initials: '18' },
-        { id: 19, name: 'Driver #19', role: 'Verified PDP Driver', zone: 'tours', zoneLabel: 'Tours & Winelands', photo: 'driver19.JPG', altPhoto: 'driver19.jpg', initials: '19' }
+        { name: 'S&S Fleet Leader', role: 'Fleet Leadership & Operations', photo: 'driver11.JPG', altPhoto: 'driver11.jpg', initials: 'FL', leader: true },
+        { name: 'Driver #01', role: 'Verified PDP Driver', photo: 'driver1.JPG', altPhoto: 'driver1.jpg', initials: '01' },
+        { name: 'Driver #02', role: 'Verified PDP Driver', photo: 'driver2.JPG', altPhoto: 'driver2.jpg', initials: '02' },
+        { name: 'Driver #03', role: 'Verified PDP Driver', photo: 'driver3.JPG', altPhoto: 'driver3.jpg', initials: '03' },
+        { name: 'Driver #04', role: 'Verified PDP Driver', photo: 'driver4.JPG', altPhoto: 'driver4.jpg', initials: '04' },
+        { name: 'Driver #05', role: 'Verified PDP Driver', photo: 'driver5.JPG', altPhoto: 'driver5.jpg', initials: '05' },
+        { name: 'Driver #06', role: 'Verified PDP Driver', photo: 'driver6.JPG', altPhoto: 'driver6.jpg', initials: '06' },
+        { name: 'Driver #07', role: 'Verified PDP Driver', photo: 'driver7.JPG', altPhoto: 'driver7.jpg', initials: '07' },
+        { name: 'Driver #08', role: 'Verified PDP Driver', photo: 'driver8.JPG', altPhoto: 'driver8.jpg', initials: '08' },
+        { name: 'Driver #09', role: 'Verified PDP Driver', photo: 'driver9.JPG', altPhoto: 'driver9.jpg', initials: '09' },
+        { name: 'Driver #10', role: 'Verified PDP Driver', photo: 'driver10.JPG', altPhoto: 'driver10.jpg', initials: '10' },
+        { name: 'Driver #11', role: 'Verified PDP Driver', photo: 'driver12.JPG', altPhoto: 'driver12.jpg', initials: '11' },
+        { name: 'Driver #12', role: 'Verified PDP Driver', photo: 'driver13.JPG', altPhoto: 'driver13.jpg', initials: '12' },
+        { name: 'Driver #13', role: 'Verified PDP Driver', photo: 'driver14.JPG', altPhoto: 'driver14.jpg', initials: '13' },
+        { name: 'Driver #14', role: 'Verified PDP Driver', photo: 'driver15.JPG', altPhoto: 'driver15.jpg', initials: '14' },
+        { name: 'Driver #15', role: 'Verified PDP Driver', photo: 'driver16.JPG', altPhoto: 'driver16.jpg', initials: '15' },
+        { name: 'Driver #16', role: 'Verified PDP Driver', photo: 'driver17.JPG', altPhoto: 'driver17.jpg', initials: '16' },
+        { name: 'Driver #17', role: 'Verified PDP Driver', photo: 'driver18.JPG', altPhoto: 'driver18.jpg', initials: '17' },
+        { name: 'Driver #18', role: 'Verified PDP Driver', photo: 'driver19.JPG', altPhoto: 'driver19.jpg', initials: '18' }
       ];
 
-      let activeDriverZone = 'all';
       let showAllDrivers = false;
 
       function renderDriverDirectory() {
@@ -2202,56 +2306,35 @@
         const toggleBtn = document.getElementById('toggleAllDriversBtn');
         if (!grid) return;
 
-        const filtered = TEAM_DRIVERS.filter((d) => activeDriverZone === 'all' || d.zone === activeDriverZone);
-        const visible = showAllDrivers ? filtered : filtered.slice(0, 6);
-
-        grid.innerHTML = visible
-          .map(
-            (d) => `
-            <div class="clean-card rounded-2xl p-4 flex items-center gap-3.5">
-              <img
-                src="${d.photo}"
-                alt="${d.name}"
-                class="w-14 h-14 rounded-full object-cover object-top border border-slate-200 flex-shrink-0"
-                onerror="handleDriverAvatarError(this, '${d.initials}', '${d.altPhoto || ''}')"
-              />
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-heading font-bold text-sm truncate" style="color: #0f172a;">${d.name}</span>
-                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold flex-shrink-0" style="background-color: #f0fdf4; color: #16a34a;">PDP</span>
-                </div>
-                <div class="text-xs truncate mt-0.5" style="color: #475569;">${d.role}</div>
-                <div class="text-[11px] font-medium mt-0.5" style="color: #1d4ed8;">${d.zoneLabel}</div>
+        const visible = showAllDrivers ? TEAM_DRIVERS : TEAM_DRIVERS.slice(0, 7);
+        grid.innerHTML = visible.map((d) => `
+          <article class="clean-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 min-w-0 ${d.leader ? 'sm:col-span-2 md:col-span-3' : ''}">
+            <img
+              src="${d.photo}"
+              alt="${d.leader ? 'S&S Fleet Leader' : d.name}"
+              loading="lazy"
+              decoding="async"
+              width="56"
+              height="56"
+              class="w-14 h-14 rounded-full object-cover object-top border border-slate-200 flex-shrink-0"
+              onerror="handleDriverAvatarError(this, '${d.initials}', '${d.altPhoto || ''}')"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-heading font-bold text-sm" style="color:#081629;">${d.name}</span>
+                ${d.leader ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background-color:#081629;color:#ffffff;">FLEET LEADER</span>' : '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold" style="background-color:#F1F3F5;color:#081629;">PDP</span>'}
               </div>
+              <div class="text-xs mt-1" style="color:#526174;">${d.role}</div>
             </div>
-          `
-          )
-          .join('');
+          </article>
+        `).join('');
 
         if (toggleBtn) {
-          if (filtered.length <= 6) {
-            toggleBtn.classList.add('hidden');
-          } else {
-            toggleBtn.classList.remove('hidden');
-            toggleBtn.textContent = showAllDrivers
-              ? 'Show Fewer Drivers'
-              : `Show All Drivers (${filtered.length})`;
-          }
+          toggleBtn.classList.toggle('hidden', TEAM_DRIVERS.length <= 7);
+          toggleBtn.textContent = showAllDrivers ? 'Show Fewer Drivers' : 'Show All Drivers (19)';
+          toggleBtn.setAttribute('aria-expanded', String(showAllDrivers));
         }
       }
-
-      document.querySelectorAll('.driver-zone-pill').forEach((pill) => {
-        pill.addEventListener('click', () => {
-          activeDriverZone = pill.dataset.driverZone || 'all';
-          document.querySelectorAll('.driver-zone-pill').forEach((p) => {
-            const active = p.dataset.driverZone === activeDriverZone;
-            p.style.backgroundColor = active ? '#1d4ed8' : '#ffffff';
-            p.style.color = active ? '#ffffff' : '#475569';
-            p.style.borderColor = active ? '#1d4ed8' : '#cbd5e1';
-          });
-          renderDriverDirectory();
-        });
-      });
 
       const toggleAllDriversBtn = document.getElementById('toggleAllDriversBtn');
       if (toggleAllDriversBtn) {
@@ -2336,14 +2419,14 @@
 
         document.querySelectorAll('.nav-tab').forEach((tab) => {
           const isCurrent = tab.dataset.route === target;
-          tab.style.backgroundColor = isCurrent ? '#eff6ff' : '#ffffff';
-          tab.style.color = isCurrent ? '#1d4ed8' : '#475569';
+          tab.style.backgroundColor = isCurrent ? '#F1F3F5' : 'transparent';
+          tab.style.color = '#081629';
         });
 
         document.querySelectorAll('.mobile-nav-tab').forEach((tab) => {
           const isCurrent = tab.dataset.route === target;
-          tab.style.backgroundColor = isCurrent ? '#eff6ff' : '#ffffff';
-          tab.style.color = isCurrent ? '#1d4ed8' : '#0f172a';
+          tab.style.backgroundColor = isCurrent ? '#F1F3F5' : 'transparent';
+          tab.style.color = '#081629';
         });
 
         closeMobileMenu();
@@ -2533,7 +2616,7 @@
             item.style.backgroundColor = '#ffffff';
             item.className = 'w-full text-left px-3.5 py-2.5 hover:bg-blue-50 border-b border-slate-100 last:border-b-0 flex items-center justify-between gap-2 transition-colors';
             item.innerHTML = `
-              <span class="text-xs font-semibold" style="color: #0f172a;">${place.name}</span>
+              <span class="text-xs font-semibold" style="color: #081629;">${place.name}</span>
               <span class="text-[11px] flex-shrink-0" style="color: #475569;">${place.area}</span>
             `;
             item.addEventListener('mousedown', (e) => {
@@ -2572,8 +2655,8 @@
             <div class="flex items-center justify-between">
               <label class="text-[11px] font-bold" style="color: #1d4ed8;">Stop #${idx + 1}</label>
               <div class="flex items-center gap-1">
-                <button type="button" data-stop-up="${idx}" style="background-color: #ffffff; color: #0f172a;" class="px-2 py-0.5 rounded border border-slate-300 text-[11px] font-semibold hover:border-blue-700 disabled:opacity-40" ${idx === 0 ? 'disabled' : ''} title="Move Stop Up">↑</button>
-                <button type="button" data-stop-down="${idx}" style="background-color: #ffffff; color: #0f172a;" class="px-2 py-0.5 rounded border border-slate-300 text-[11px] font-semibold hover:border-blue-700 disabled:opacity-40" ${idx === intermediateStops.length - 1 ? 'disabled' : ''} title="Move Stop Down">↓</button>
+                <button type="button" data-stop-up="${idx}" style="background-color: #ffffff; color: #081629;" class="px-2 py-0.5 rounded border border-slate-300 text-[11px] font-semibold hover:border-blue-700 disabled:opacity-40" ${idx === 0 ? 'disabled' : ''} title="Move Stop Up">↑</button>
+                <button type="button" data-stop-down="${idx}" style="background-color: #ffffff; color: #081629;" class="px-2 py-0.5 rounded border border-slate-300 text-[11px] font-semibold hover:border-blue-700 disabled:opacity-40" ${idx === intermediateStops.length - 1 ? 'disabled' : ''} title="Move Stop Down">↓</button>
                 <button type="button" data-stop-remove="${idx}" style="background-color: #fef2f2; color: #dc2626;" class="px-2 py-0.5 rounded border border-red-200 text-[11px] font-semibold" title="Remove Stop">✕ Remove</button>
               </div>
             </div>
@@ -2583,7 +2666,7 @@
                 autocomplete="off"
                 value="${stopVal.replace(/"/g, '&quot;')}"
                 placeholder="Enter stop location in Cape Town..."
-                style="background-color: #ffffff; color: #0f172a;"
+                style="background-color: #ffffff; color: #081629;"
                 class="stop-input w-full pl-8 pr-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-blue-700"
               />
               <span class="absolute left-3 top-3 w-2 h-2 rounded-full" style="background-color: #f59e0b;"></span>
@@ -2781,7 +2864,7 @@
                 <span class="w-2.5 h-2.5 rounded-full mt-1 flex-shrink-0" style="background-color: ${dotColor};"></span>
                 <div class="min-w-0">
                   <span class="font-bold uppercase text-[10px] mr-1.5" style="color: #475569;">${tag}:</span>
-                  <span class="font-semibold break-words" style="color: #0f172a;">${wp}</span>
+                  <span class="font-semibold break-words" style="color: #081629;">${wp}</span>
                 </div>
               </div>
             `;
