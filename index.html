@@ -138,6 +138,73 @@
       #driverDirectoryGrid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
     }
 
+
+    /* Our Team: clean, spacious desktop and mobile directory */
+    .ss-driver-directory { width:100%; min-width:0; display:flex; flex-direction:column; gap:24px; }
+    .ss-driver-directory-heading {
+      display:grid; grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);
+      align-items:center; gap:24px; width:100%;
+    }
+    .ss-fleet-note {
+      display:flex; align-items:flex-start; gap:12px; min-width:0;
+      padding:16px 18px; border:1px solid #C0C7CE; border-radius:16px;
+      background:#F1F3F5; color:#081629;
+    }
+    .ss-fleet-note-icon {
+      display:flex; align-items:center; justify-content:center; flex:0 0 34px;
+      width:34px; height:34px; border-radius:50%; background:#081629; color:#D8E0E7;
+    }
+    .ss-fleet-note strong { display:block; font-size:14px; line-height:1.35; }
+    .ss-fleet-note p { margin-top:4px; color:#526174; font-size:12px; line-height:1.5; }
+    #driverDirectoryGrid.ss-driver-grid {
+      display:grid !important;
+      grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+      gap:16px !important; width:100%; align-items:stretch;
+    }
+    #driverDirectoryGrid.ss-driver-grid > article {
+      display:flex; align-items:center; gap:14px; min-width:0; width:100%;
+      min-height:104px; padding:16px; border:1px solid #D7DDE4; border-radius:16px;
+      background:#fff; box-shadow:0 3px 12px rgba(8,22,41,.045);
+    }
+    #driverDirectoryGrid.ss-driver-grid > article:first-child {
+      grid-column:1 / -1 !important;
+      min-height:116px; border:1px solid #AAB7C4;
+      background:linear-gradient(110deg,#F1F3F5 0%,#FFFFFF 72%);
+    }
+    #driverDirectoryGrid.ss-driver-grid > article img {
+      width:64px; height:64px; flex:0 0 64px; border-radius:50%;
+      object-fit:cover; object-position:top; border:2px solid #D7DDE4;
+    }
+    #driverDirectoryGrid.ss-driver-grid > article:first-child img {
+      width:76px; height:76px; flex-basis:76px; border-color:#AAB7C4;
+    }
+    #driverDirectoryGrid.ss-driver-grid > article > div { min-width:0; flex:1; }
+    #driverDirectoryGrid.ss-driver-grid > article span { overflow-wrap:anywhere; }
+    #driverDirectoryGrid.ss-driver-grid > article .text-xs { line-height:1.45; }
+    .ss-driver-actions { display:flex; justify-content:center; width:100%; }
+    .ss-driver-toggle {
+      min-height:44px; padding:11px 22px; border:1px solid #AAB7C4; border-radius:12px;
+      background:#081629; color:#fff; font-size:13px; font-weight:700; cursor:pointer;
+      transition:background .18s ease, transform .18s ease;
+    }
+    .ss-driver-toggle:hover { background:#172B45; transform:translateY(-1px); }
+    .ss-driver-toggle:focus-visible { outline:3px solid #5CB8E6; outline-offset:3px; }
+    @media (max-width: 900px) {
+      .ss-driver-directory-heading { grid-template-columns:minmax(0,1fr); gap:14px; }
+      #driverDirectoryGrid.ss-driver-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    }
+    @media (max-width: 600px) {
+      .ss-driver-directory { gap:18px; }
+      .ss-fleet-note { padding:13px; }
+      #driverDirectoryGrid.ss-driver-grid { grid-template-columns:minmax(0,1fr) !important; gap:12px !important; }
+      #driverDirectoryGrid.ss-driver-grid > article,
+      #driverDirectoryGrid.ss-driver-grid > article:first-child {
+        grid-column:auto !important; min-height:90px; padding:12px;
+      }
+      #driverDirectoryGrid.ss-driver-grid > article img { width:56px; height:56px; flex-basis:56px; }
+      #driverDirectoryGrid.ss-driver-grid > article:first-child img { width:64px; height:64px; flex-basis:64px; }
+    }
+
 </style>
 
   <!-- Early-Loaded Circular Silver-and-Navy Logo, Team & Scenic Image Fallback Handlers -->
@@ -1838,32 +1905,28 @@
           </div>
         </div>
 
-        <!-- Subtle Verified Driver Directory (Compact Circular ID Portraits + Show All Toggle) -->
-        <div class="space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Responsive driver directory: full-width heading, then fleet leader and drivers -->
+        <div class="ss-driver-directory">
+          <div class="ss-driver-directory-heading">
             <div>
-              <h2 class="font-heading font-extrabold text-xl" style="color: #081629;">Verified Driver Roster (19 Drivers)</h2>
-              <p class="text-xs mt-0.5" style="color: #475569;">
-                Meet our fleet leader and 18 professional drivers. Drivers may be assigned across all S&amp;S services.
+              <h2 class="font-heading font-extrabold text-xl sm:text-2xl" style="color:#081629;">Verified Driver Roster (19 People)</h2>
+              <p class="text-sm mt-1 max-w-2xl" style="color:#526174;">
+                Meet our fleet leader and 18 professional drivers. Every driver can be assigned across all S&amp;S services.
               </p>
             </div>
-
-            <div class="rounded-2xl p-4 sm:p-5 border" style="background-color:#F1F3F5;border-color:#C0C7CE;">
-              <div class="font-heading font-bold text-sm sm:text-base" style="color:#081629;">Fleet leadership</div>
-              <p class="text-xs mt-1" style="color:#526174;">Our fleet leader supports the operations and coordination of the driver team.</p>
+            <div class="ss-fleet-note">
+              <span class="ss-fleet-note-icon" aria-hidden="true">★</span>
+              <div>
+                <strong>One team. Flexible assignments.</strong>
+                <p>Our drivers support the full S&amp;S transport operation and are assigned according to booking needs.</p>
+              </div>
             </div>
+          </div>
 
-          <!-- Driver directory: Fleet Leader first, followed by Drivers 1–18 -->
-          <div id="driverDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+          <div id="driverDirectoryGrid" class="ss-driver-grid" aria-live="polite"></div>
 
-          <!-- Expand / Collapse Toggle -->
-          <div class="flex items-center justify-center pt-2">
-            <button
-              type="button"
-              id="toggleAllDriversBtn"
-              style="background-color: #ffffff; border: 1px solid #cbd5e1; color: #081629;"
-              class="px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm hover:border-blue-700 transition-colors"
-            >
+          <div class="ss-driver-actions">
+            <button type="button" id="toggleAllDriversBtn" class="ss-driver-toggle" aria-expanded="false">
               Show All Drivers (19)
             </button>
           </div>
